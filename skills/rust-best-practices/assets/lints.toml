@@ -1,0 +1,17 @@
+# Merge these tables into Cargo.toml (or [workspace.lints.*] in a workspace root).
+# Requires Rust 1.81+ for clippy::allow_attributes.
+
+[lints.rust]
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+allow_attributes = "warn" # prefer #[expect(..., reason = "...")] over #[allow]
+clone_on_ref_ptr = "warn" # write Arc::clone(&x) to make refcount clones explicit
+dbg_macro = "warn"
+large_futures = "warn"
+redundant_clone = "warn"
+todo = "warn"
+undocumented_unsafe_blocks = "warn" # require // SAFETY: on every unsafe block
+unimplemented = "warn"

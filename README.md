@@ -41,7 +41,7 @@ Coding agents can commit, open PRs and review code, but each does it differently
 | `harden` | Reviews the code, checks the findings with a second opinion, fixes the real findings on a branch, and merges a peer-reviewed PR. | "Harden this codebase." |
 | `deslop` | Cuts needless comments, low-value tests, speculative defensive code and borrow-checker workarounds. | "De-slop the `api` package." |
 | `status-update` | Checks your work board, recent agent sessions and PRs to draft a short spoken update for daily standup. | "Draft my status update." |
-| `rust-best-practices` | Idiomatic, robust Rust, mirrored weekly from [BeautifulRust](https://github.com/morganlinton/BeautifulRust). | "Review this crate's error types." |
+| `rust-best-practices` | Rust 2024+ features and pitfalls in ownership, APIs, async, and unsafe. Ships `prek` and Cargo lint configs. | "Review this crate's error types." |
 | `go-best-practices` | Go 1.27+ features and pitfalls in interfaces, errors, concurrency, I/O, transactions and tests. Ships `prek` and `golangci-lint` configs. | "Refactor this Go service." |
 | `python-best-practices` | The slop agents add to Python: defensive checks, swallowed errors, fat FastAPI routes, slow dataframe code. Ships `prek`, `ruff` and `ty` configs. | "Add an endpoint to this FastAPI app." |
 
@@ -137,6 +137,6 @@ Ideas for new skills, bug reports and pull requests are welcome. See [CONTRIBUTI
 
 ## License
 
-[MIT](LICENSE) © Ihar Yazerski. `rust-best-practices` comes from [BeautifulRust](https://github.com/morganlinton/BeautifulRust) under its [MIT license](skills/rust-best-practices/LICENSE).
+[MIT](LICENSE) © Ihar Yazerski.
 
 Dev Flows isn't affiliated with or endorsed by Anthropic, OpenAI, Google, Cursor or the makers of pi. All trademarks belong to their owners.
