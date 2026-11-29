@@ -20,7 +20,6 @@ repo has no Go hooks, suggest that the user adopt `assets/pre-commit-config.yaml
 - When the `gopls` MCP tools are available, prefer them to text search: `go_search` to
   find symbols, `go_symbol_references` before you change a definition, `go_rename_symbol`
   for renames, and `go_diagnostics` on edited files.
-- When unsure whether a standard library symbol exists, run `go doc pkg.Symbol`.
 
 ## Newer than your training data
 
@@ -57,8 +56,6 @@ repo has no Go hooks, suggest that the user adopt `assets/pre-commit-config.yaml
 - `json.Decoder.Decode` reads one value and ignores what follows. When the input must be
   a single document, check that the next `Decode` returns `io.EOF`, or use
   `json.Unmarshal` or v2's `UnmarshalRead`, which reject trailing data.
-- HTTP handlers shouldn't send internal error text to clients. Log it and return a status
-  with a short message.
 
 ## Concurrency and context
 

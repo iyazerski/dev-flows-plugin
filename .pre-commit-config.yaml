@@ -1,6 +1,3 @@
-# Vendored from upstream by scripts/sync-skills.sh: hooks mustn't reformat it, or the next sync shows a diff.
-exclude: ^skills/rust-best-practices/
-
 repos:
   - repo: builtin
     hooks:

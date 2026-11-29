@@ -15,4 +15,3 @@ Only the latest version gets fixes. Update the plugin with your agent's update c
 ## Good to know
 
 - The skills are plain Markdown. Read a `SKILL.md` before you install it if you want to check what it asks the agent to do.
-- `rust-best-practices` is mirrored from [BeautifulRust](https://github.com/morganlinton/BeautifulRust) by a weekly workflow. The mirror pins an upstream release, and every update lands as a commit you can review.

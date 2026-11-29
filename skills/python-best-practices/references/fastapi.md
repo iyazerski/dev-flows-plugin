@@ -40,26 +40,20 @@ only wraps `session.get`.
 ## Errors
 
 - Services raise domain exceptions like `NotFoundError` and `ConflictError`. Register
-  one exception handler that maps them to status codes. Routes don't catch and
-  translate them.
+  one exception handler that maps them to status codes; routes don't catch and translate
+  them.
 - Raise `HTTPException` only in routes and dependencies, for HTTP concerns like missing
   credentials.
-- Never answer a failure with status 200 and an error body, and never send exception
-  text or stack traces to clients.
 
 ## Responses
 
 - Return the service result and let the return type or `response_model` validate,
-  filter, and serialize it. Set `from_attributes=True` on response models built from
-  ORM objects. Don't hand-build dicts or write mapper functions.
-- Keep request and response models separate from ORM models, so internal columns like
-  password hashes can't leak.
-- Paginate list endpoints with a bounded `limit`, and filter and sort in SQL.
+  filter, and serialize it (with `from_attributes=True` for ORM objects). Don't
+  hand-build dicts or field-by-field mappers.
+- Paginate list endpoints with a bounded `limit`.
 
 ## Tests
 
-- Call the app through `TestClient` or an `ASGITransport` client. Point the session
-  dependency at a test database with `app.dependency_overrides`.
-- Override authentication only in tests that aren't about authentication. Keep at
-  least one test that sends no credentials and one that requests another user's
-  resource.
+- Override the session dependency with `app.dependency_overrides` against a test DB.
+- Override authentication only in tests that aren't about auth; keep tests for missing
+  credentials (401) and another user's resource (404).

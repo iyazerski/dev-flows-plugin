@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Best Practices"
+  short_description: "Write idiomatic Rust without borrow-checker clones, API traps, or async pitfalls."
+  default_prompt: "Review this Rust code against the best practices."
