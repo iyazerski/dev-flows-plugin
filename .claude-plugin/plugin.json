@@ -1,6 +1,6 @@
 {
   "name": "dev-flows",
-  "version": "0.18.1",
+  "version": "0.18.2",
   "description": "Development workflow skills for AI coding agents: commits, draft PRs, hardening, cleanup, standup status updates, and Rust, Go, and Python best practices.",
   "author": {
     "name": "Ihar Yazerski",
