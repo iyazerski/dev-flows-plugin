@@ -1,6 +1,6 @@
 {
   "name": "dev-flows",
-  "version": "0.18.2",
+  "version": "0.19.0",
   "description": "Development workflow skills for AI coding agents: commits, draft PRs, hardening, cleanup, standup status updates, and Rust, Go, and Python best practices.",
   "author": {
     "name": "Ihar Yazerski",
@@ -35,8 +35,7 @@
     "defaultPrompt": [
       "Create a git commit.",
       "Create a draft PR for this branch.",
-      "Harden this codebase.",
-      "De-slop this codebase.",
+      "Harden and de-slop this codebase.",
       "Generate my status update for today's standup."
     ],
     "brandColor": "#10A37F",

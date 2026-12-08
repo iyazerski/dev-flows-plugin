@@ -1,4 +1,4 @@
 interface:
   display_name: "Harden"
-  short_description: "Review code with a second opinion, fix real findings on a branch, and merge a peer-reviewed PR."
-  default_prompt: "Harden this codebase."
+  short_description: "Simplify, de-slop, and harden code chunk by chunk on a branch, then merge through a PR."
+  default_prompt: "Harden and de-slop this codebase."
