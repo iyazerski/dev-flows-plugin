@@ -1,6 +1,8 @@
 ---
 name: python-best-practices
 description: Python rules that ruff and ty can't enforce, including FastAPI, SQLAlchemy, and dataframe code. Use when writing, reviewing, refactoring, or debugging Python code.
+metadata:
+  when-files: pyproject.toml, setup.py, setup.cfg, requirements*.txt, uv.lock, *.py
 ---
 
 # Python best practices

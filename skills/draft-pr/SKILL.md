@@ -1,6 +1,8 @@
 ---
 name: draft-pr
 description: Create a draft pull request matching the user's latest PR in this repo. Use when the user asks to open, create, publish, or draft a PR.
+metadata:
+  when-files: .git
 ---
 
 # Draft PR

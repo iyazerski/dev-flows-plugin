@@ -1,6 +1,8 @@
 ---
 name: commit
 description: Create a git commit from current changes. Use when the user asks to commit or save changes in git.
+metadata:
+  when-files: .git
 ---
 
 # Commit

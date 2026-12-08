@@ -4,6 +4,8 @@ description: >-
   Rust rules that rustc and clippy can't enforce: newer Rust 2024 features, avoiding
   borrow-checker clones, API soundness, async pitfalls, and unsafe boundaries. Use when
   writing, reviewing, refactoring, or debugging Rust code (.rs files or Cargo.toml).
+metadata:
+  when-files: Cargo.toml, *.rs
 ---
 
 # Rust best practices
