@@ -26,7 +26,7 @@ npx skills add iyazerski/dev-flows-plugin
 Coding agents can commit, open PRs and review code, but each does it differently every time. Dev Flows gives them short, tested playbooks for the work you repeat every day.
 
 - **Real results.** The skills end with a real commit, a real draft PR or a merged fix, not a list of suggestions.
-- **A second pair of eyes.** `harden` gets a second opinion on its findings and its PR, with whatever your agent has for that: a subagent, a review tool or another model.
+- **Chunk by chunk.** `harden` maps a codebase first and works through small chunks, simplifying and hardening each one without blowing the context window.
 - **Your style, not a template.** `draft-pr` mirrors the title and body of your latest PR in the repo. `commit` writes short, focused messages from the staged diff.
 - **Small context cost.** Each skill is about a page. The agent loads only the one it needs.
 - **Rules that linters miss.** The Rust, Go and Python skills cover API design, errors, concurrency, app layering and new language features, and come with evals.
@@ -38,14 +38,13 @@ Coding agents can commit, open PRs and review code, but each does it differently
 | --- | --- | --- |
 | `commit` | Stages changes if nothing is staged, writes a concise message from the diff, and commits. | "Commit this." |
 | `draft-pr` | Pushes the branch and opens a draft PR that matches your latest PR's style. | "Open a draft PR." |
-| `harden` | Reviews the code, checks the findings with a second opinion, fixes the real findings on a branch, and merges a peer-reviewed PR. | "Harden this codebase." |
-| `deslop` | Cuts needless comments, low-value tests, speculative defensive code and borrow-checker workarounds. | "De-slop the `api` package." |
+| `harden` | Maps the codebase and works chunk by chunk to cut slop, simplify structure, fix real bugs, and merge through a PR. | "Harden and de-slop this codebase." |
 | `status-update` | Checks your work board, recent agent sessions and PRs to draft a short spoken update for daily standup. | "Draft my status update." |
 | `rust-best-practices` | Rust 2024+ features and pitfalls in ownership, APIs, async, and unsafe. Ships `prek` and Cargo lint configs. | "Review this crate's error types." |
 | `go-best-practices` | Go 1.27+ features and pitfalls in interfaces, errors, concurrency, I/O, transactions and tests. Ships `prek` and `golangci-lint` configs. | "Refactor this Go service." |
 | `python-best-practices` | The slop agents add to Python: defensive checks, swallowed errors, fat FastAPI routes, slow dataframe code. Ships `prek`, `ruff` and `ty` configs. | "Add an endpoint to this FastAPI app." |
 
-`harden` reports its findings and waits for your approval before it changes code. `harden` and `deslop` both work on a branch and merge through a PR.
+`harden` works chunk by chunk on a branch and merges through a PR. On large repos it pauses after the chunk map and first chunk so you can confirm or reorder.
 
 ## Install
 
@@ -111,8 +110,7 @@ Update with `git pull` in the clone.
 | Skill | Needs |
 | --- | --- |
 | `commit` | git |
-| `draft-pr`, `deslop` | git and the [GitHub CLI](https://cli.github.com), logged in |
-| `harden` | everything above |
+| `draft-pr`, `harden` | git and the [GitHub CLI](https://cli.github.com), logged in |
 | `status-update` | local agent sessions (optional: issue tracker CLI or MCP, PR CLI) |
 | `rust-best-practices`, `go-best-practices`, `python-best-practices` | nothing |
 
@@ -121,7 +119,7 @@ Update with `git pull` in the clone.
 <details>
 <summary><b>Do the skills push or merge without asking?</b></summary>
 
-`commit` never pushes. `draft-pr` pushes your branch and opens a draft, but never marks it ready, merges or requests reviews unless you ask. `harden` reports its findings and waits for your approval before it fixes anything. `deslop` makes its cuts right away. Both work on a new branch and merge their own PR once CI passes, so use them in repos where that's fine.
+`commit` never pushes. `draft-pr` pushes your branch and opens a draft, but never marks it ready, merges or requests reviews unless you ask. `harden` works on a new branch, pauses after the first chunk on large repos (and before new dependencies or user-facing behavior changes), and merges its PR once CI passes, so use it in repos where that's fine.
 
 </details>
 <details>
