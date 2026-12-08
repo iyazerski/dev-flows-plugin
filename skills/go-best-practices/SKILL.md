@@ -4,6 +4,8 @@ description: >-
   Go rules that linters can't enforce: new Go 1.27 standard library features and subtle
   pitfalls in interfaces, errors, concurrency, I/O, transactions, and tests. Use when
   writing, reviewing, refactoring, or debugging Go code (.go files or go.mod).
+metadata:
+  when-files: go.mod, go.work, *.go
 ---
 
 # Go best practices

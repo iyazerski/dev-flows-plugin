@@ -1,6 +1,8 @@
 ---
 name: harden
 description: Simplify, de-slop, and harden a codebase chunk by chunk on a branch, then merge through a PR. Use when the user asks to harden, de-slop, clean up, or review and fix code.
+metadata:
+  when-files: .git
 ---
 
 # Harden
