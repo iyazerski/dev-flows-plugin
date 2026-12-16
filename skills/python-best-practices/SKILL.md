@@ -99,6 +99,8 @@ Read the matching reference before you change code that uses:
 
 ## Tests
 
+- Don't use docstrings in tests, fixtures, or test classes. Use descriptive names
+  and short comments for non-obvious setup or expectations.
 - Test through public entry points (`TestClient` / `ASGITransport`, CLI, service
   functions) against a real test database (in-memory SQLite or test Postgres), mocking
   only external services (e.g., `MockTransport`).
