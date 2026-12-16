@@ -17,15 +17,18 @@ Simplify and harden the requested scope in small chunks, preserving current user
 
 2. **Work one chunk at a time.**
    - Read only the files in the current chunk. Use targeted search or LSP to verify external callers, types, schemas, or history. Don't read other chunks ahead of time.
+   - Read the matching language best-practices skill when available and apply it in both passes, including its docstring rules.
    - Run **Pass A** first so you simplify before hardening, then **Pass B** on what remains:
      - **Pass A: cut and simplify**
        1. **Structure and duplication.** Collapse single-use wrappers and unnecessary indirection, inline tiny pass-through files, deduplicate repeated logic/structs/builders, and flatten convoluted flow. Prefer deletion and existing helpers over new abstractions.
        2. **Dead code and defensive slop.** Verify assumptions against callers, types, schemas, data, and history, then delete unused code, obsolete version migrations/compat shims, impossible checks, silent fallbacks, speculative safeguards, and costly handling for extremely rare cases. Keep real security, I/O, concurrency, and data-integrity protections. Fail clearly on unsupported cases.
-       3. **Comments and tests.** Keep only tooling/language-required comments, legal notices, and short explanations of non-obvious constraints. Delete narration, repeated signatures, obvious docs, and stale notes. Keep a small set of meaningful tests for production behavior and real regressions. Delete redundant, trivial, implementation-detail, coverage-only, and non-production-path tests (judge by behavior, not directory: a production migration is a production path). Merge overlapping tests, remove orphaned fixtures/test-only deps, and never add replacement tests just to keep coverage.
+       3. **Readability and tests.**
+          - Preserve required comments and legal notices. Keep docstrings and short comments that explain a block's purpose or constraints. Update stale explanations and trim line-by-line narration. Prefer one line above the block to a paragraph. Separate logical steps with a blank line.
+          - Keep a small set of meaningful tests for production behavior and real regressions. Delete redundant, trivial, implementation-detail, coverage-only, and non-production-path tests (judge by behavior, not directory: a production migration is a production path). Merge overlapping tests, remove orphaned fixtures/test-only deps, and never add replacement tests just to keep coverage.
      - **Pass B: harden what remains**
        4. **Bugs, concurrency, and state.** Fix real, likely bugs, races, leaks, and tangled implicit state machines. Drop rare edge cases, theory, small harmless state, and fixes that cost more than they give.
        5. **Performance and language workarounds.** Cut obvious hot-path waste, lock-held I/O, unnecessary copies/allocations, and language workarounds. In Rust, remove clones, intermediate collections, dummy state, and indirection added only to appease the borrow checker. Prefer moves, shorter borrows, disjoint fields, and methods on the owning type. Never drop needed copies or add `unsafe`, unchecked ops, or runtime borrow checks to shorten code.
-       6. **Best practices and library reuse.** Follow the language best-practices skill when available. Replace custom logic with stdlib, derives, or existing dependencies, adapting to their interface. Suggest a well-maintained new library when it cuts real custom code.
+       6. **Best practices and library reuse.** Replace custom logic with stdlib, derives, or existing dependencies, adapting to their interface. Suggest a well-maintained new library when it cuts real custom code.
    - **Account for every lens.** Record a one-line verdict for all six lenses (what changed, or `clean` with a brief reason) so none are skipped.
    - **Verify and commit.** Run relevant checks for the chunk and commit it with the `commit` skill (skip committing if no changes were needed).
    - **Checkpoints.**

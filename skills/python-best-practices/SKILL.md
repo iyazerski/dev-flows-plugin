@@ -27,6 +27,17 @@ Read the matching reference before you change code that uses:
   `cast`, `Any`, or `# type: ignore`; fix the model or signature, or wrap an untyped
   library once in a typed function.
 
+## Readability
+
+- Keep or add concise docstrings for public classes, functions, and methods, even
+  one-liners, and for private functions and methods with 10 or more lines of code.
+  Describe the contract, not the signature. Short private helpers usually need none.
+- Keep or add a one-line comment above a loop, branch, or query to explain the
+  block's purpose, e.g., `# Hash static files once at startup for cache busting.`
+  Avoid narrating individual statements.
+- Add a blank line between logical steps, for example after a loop before processing
+  its results. Keep each block's comment directly above the code.
+
 ## Trust the types
 
 - Don't re-check what types or models already guarantee: no redundant `isinstance`
